@@ -35,6 +35,9 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -158,13 +161,47 @@ fun DescriptionProfil(
 }
 
 @Composable
-fun CompetenceProfil(competence: String, modifier: Modifier = Modifier) {
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(4.dp)
+fun CompetenceProfil(
+    competence: String,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier,
+        shape = MaterialTheme.shapes.medium,
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer
+        )
     ) {
-        Text(text = "• $competence", modifier = Modifier.padding(12.dp))
+        Text(
+            text = competence,
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(16.dp)
+        )
+    }
+}
+
+@Composable
+fun ListeCompetences(
+    competences: List<String>,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Text(
+            text = "Mes compétences",
+            style = MaterialTheme.typography.titleLarge
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        LazyRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(competences) { competence ->
+                CompetenceProfil(competence = competence)
+            }
+        }
     }
 }
 
@@ -211,11 +248,7 @@ fun FicheProfil(nom: String, role: String, description: String, competences: Lis
     ) {
         EnteteProfil(nom = nom, role = role)
         DescriptionProfil(description = description)
-        Text(text = "Mes compétences", modifier = Modifier.padding(8.dp))
-
-        for (competence in competences) {
-            CompetenceProfil(competence = competence)
-        }
+        ListeCompetences(competences = competences)
 
         DisponibiliteProfil(
             disponibilite = disponibilite,
@@ -237,7 +270,7 @@ fun PreviewProfilAndroid() {
             nom = "Lilou Jamin",
             role = "Etudiante en master d'informatique",
             description = "Passionnée par le développement web, je crée des applications web",
-            competences = listOf("VueJS","Node","Git / GitHub"),
+            competences = listOf("VueJS", "Node", "Python", "Kotlin", "Git / GitHub", "Docker"),
             disponibilite = "Disponible pour une alternance"
         )
     }
