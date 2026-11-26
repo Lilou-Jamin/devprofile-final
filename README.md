@@ -2,66 +2,54 @@
 
 ## Description
 Ce projet a été fait dans le cadre du cours de développement Android avec Jetpack Compose.
-Le but était de créer une petite application qui affiche le profil d'un développeur. On y retrouve son nom, son métier, une petite description, ses compétences et sa disponibilité. J'ai aussi ajouté un bouton pour le contacter et une zone cliquable.
+Le but était de créer une petite application qui affiche le profil d'un développeur. On y retrouve son nom, son métier, son avatar, une petite description, ses compétences, ses projets, sa disponibilité et une zone de contact. 
 
-## Notions Compose utilisées
-- fonctions @Composable
-- passage de paramètres entre les composables
-- création de composants réutilisables
-- utilisation de Modifier et chaînage de plusieurs modifiers
-- gestion des espaces avec padding
-- organisation des éléments avec Column
-- utilisation de Text, Surface et Button
-- gestion des clics avec des callbacks
-- utilisation de clickable
-- accessibilité avec semantics, contentDescription et Role.Button
-- création de previews avec @Preview
+## Composants Compose utilisés
+- Text
+- Button
+- Icon
+- Image
+- Card
+- OutlinedTextField
 
-## Organisation du code
+## Layouts utilisés
+- Column
+- Row
+- Box
+- Spacer
+- Surface
 
-J'ai séparé mon interface en plusieurs composables pour éviter de tout mettre dans une seule fonction et que ce soit plus simple à comprendre.
+## LazyRow et LazyColumn
+J'ai utilisé deux types de listes Lazy dans mon application :
+- LazyRow : pour afficher les compétences de manière horizontale. Cela permet d'afficher plusieurs compétences sans prendre trop de place sur l'écran.
 
- Composable : rôle 
- EcranProfil : c'est l'écran principal il envoie les infos du profil 
- FicheProfil : regroupe les différents éléments de la fiche 
- EnteteProfil : affiche le nom et le métier du développeur 
- DescriptionProfil : affiche la description du profil 
- CompetenceProfil : permet d'afficher une compétence 
- DisponibiliteProfil : affiche la disponibilité avec une zone cliquable 
- ActionProfil : affiche le bouton pour contacter 
+- LazyColumn : pour organiser l'ensemble du profil et permettre à l'utilisateur de défiler verticalement lorsque le contenu dépasse la taille de l'écran.
 
-## Explications
-### 1. Quels composables avez-vous créés ?
+L'avantage des listes Lazy est qu'elles composent principalement les éléments visibles à l'écran ou proches de celui-ci, contrairement à une Column classique qui compose directement tous ses éléments. 
 
-J'ai créé 7 composables en tout. J'ai séparer les différentes parties de la fiche plutot que de tout mettre dans le même composant. Comme ça le code est plus facile à lire et on peut réutiliser certaines parties.
+## Choix du thème
+Pour le design de l'application, j'ai utilisé Material Design 3 avec une palette de couleurs globalement violette pour ajouter un peu de couleur. 
 
-### 2. Quel composable représente l'écran principal ?
+Le thème se base sur trois éléments :
+MaterialTheme.colorScheme : permettant la gestion des couleurs de l'application
+MaterialTheme.typography : gère la taille et le style des textes
+MaterialTheme.shapes : gère la forme des composants, comme les cards 
 
-C'est EcranProfil qui représente l'écran principal. Il récupère les infos du développeur et les passe à FicheProfil qui s'occupe ensuite d'afficher les différents éléments
-
-### 3. Où utilisez-vous un padding externe ?
-
-J'utilise un padding externe dans FicheProfil quand j'appelle DisponibiliteProfil avec Modifier.padding(8.dp).
-Ça permet de mettre un peu d'espace autour du composant pour qu'il ne soit pas "collé" aux autres 
-
-### 4. Où utilisez-vous un padding interne ?
-
-Dans DisponibiliteProfil, j'ai mis un Modifier.padding(16.dp) sur le Text qui se trouve dans la Surface, ça permet que le texte ne soit pas directement collé aux bords de la surface et que ce soit plus lisible.
-
-### 5. Quel composant reçoit un callback ?
-
-Les composables ActionProfil et DisponibiliteProfil reçoivent un callback onClick: () -> Unit
-Le principe c'est que quand on clique dessus, le composant prévient le parent qu'il y a eu un clic. Par contre il ne décide pas lui même de ce qui doit se passer
-
-### 6. Quelle information d'accessibilité avez-vous ajoutée ?
-
-J'ai utilisé contentDescription dans DisponibiliteProfil pour donner une description de la zone cliquable, notamment pour les lecteurs d'écran. J'ai aussi ajouté Role.Button pour indiquer que cette zone fonctionne comme un bouton. Pour le bouton de contact j'ai utilisé directement Button car il possède déjà des fonctionnalités d'accessibilité de base.
-
-### 7. Pourquoi vos composants peuvent-ils être considérés comme réutilisables ?
-
-Mes composants sont réutilisables car les informations sont passées en params au lieu d'être écrites directement dans chaque composant.Par exemple, enteteProfil peut afficher plusieurs noms et métiers différents sans avoir besoin de modifier son code. Pareil pour CompetenceProfil qui peut afficher n'importe quelle compétence. 
-J'ai aussi ajouté modifier: Modifier = Modifier dans mes composables pour pouvoir changer leur placement depuis le composant parent.
+L'application possède aussi un thème clair et un thème sombre. 
 
 ## Resultat final de l'application
 ![Screen des previews](previews.png)
-![Screen de l'application](application.png)
+
+
+## Quelles notions du chapitre Compose UI avez-vous réutilisées dans cette application ? 
+J'ai réutilisé plusieurs notions vues lors du premier TP comme :
+- Les fonctions @Composable
+- Le passage de paramètres entre les composables
+- La création de composants réutilisables
+- La gestion des espacements avec padding
+- L'organisation des éléments avec Column
+- L'utilisation de Text, Surface et Button
+- La gestion des clics avec les callbacks
+- L'accessibilité avec les descriptions de contenu
+
+Ce deuxième TP m'a permis de reprendre mon ancienne application et de l'améliorer avec de nouveaux composants, les listes Lazy et  la personnalisation du thème Material Design 3.
