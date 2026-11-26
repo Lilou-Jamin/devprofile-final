@@ -361,19 +361,47 @@ fun FicheProfil(
 }
 
 @Preview(
-    name = "Profil Fullstack",
+    name = "Profil - Mode clair",
     showBackground = true
 )
 @Composable
-fun PreviewProfilAndroid() {
-    DevProfileTheme {
-        EcranProfil(
-            nom = "Lilou Jamin",
-            role = "Etudiante en master d'informatique",
-            description = "Passionnée par le développement web, je crée des applications web",
-            competences = listOf("VueJS", "Node", "Python", "Kotlin", "Git / GitHub", "Docker"),
-            disponibilite = "Disponible pour une alternance",
-            projets = listOf("AstroSpark - Interface web", "DevProfile - Application Android", "Mini Blockchain - Python"),
-        )
+fun PreviewProfilClair() {
+    DevProfileTheme(darkTheme = false) {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background
+        ) {
+            EcranProfil(
+                nom = "Lilou Jamin",
+                role = "Étudiante en master d'informatique",
+                description = "Passionnée par le développement web, je souhaite devenir développeuse fullstack",
+                competences = listOf("VueJS", "Node", "Python", "Kotlin", "Git / GitHub", "Docker"),
+                projets = listOf("AstroSpark - Interface web", "DevProfile - Application Android", "Mini Blockchain - Python"),
+                disponibilite = "Disponible pour une alternance"
+            )
+        }
+    }
+}
+
+@Preview(
+    name = "Profil - Mode sombre",
+    showBackground = true
+)
+@Composable
+fun PreviewProfilSombre() {
+    DevProfileTheme(darkTheme = true) {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = MaterialTheme.colorScheme.background
+        ) {
+            EcranProfil(
+                nom = "Lilou Jamin",
+                role = "Étudiante en master d'informatique",
+                description = "Passionnée par le développement web, je souhaite devenir développeuse fullstack",
+                competences = listOf("VueJS", "Node", "Python", "Kotlin", "Git / GitHub", "Docker"),
+                projets = listOf("AstroSpark - Interface web", "DevProfile - Application Android", "Mini Blockchain - Python"),
+                disponibilite = "Disponible pour une alternance"
+            )
+        }
     }
 }
