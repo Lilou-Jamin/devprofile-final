@@ -37,6 +37,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.width
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -53,7 +55,8 @@ class MainActivity : ComponentActivity() {
                         role = "Etudiante en master d'informatique",
                         description = "Passionnée par le développement web, je souhaite devenir développeuse fullstack",
                         competences = listOf("VueJS", "Node", "Python"),
-                        disponibilite = "Disponible pour une alternance"
+                        projets = listOf("AstroSpark - Interface web", "DevProfile - Application Android", "Mini Blockchain - Python"),
+                        disponibilite = "Disponible pour une alternance",
                     )
                 }
             }
@@ -62,12 +65,21 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun EcranProfil(nom: String, role: String, description: String, competences: List<String>, disponibilite: String, modifier: Modifier = Modifier) {
+fun EcranProfil(
+    nom: String,
+    role: String,
+    description: String,
+    competences: List<String>,
+    projets: List<String>,
+    disponibilite: String,
+    modifier: Modifier = Modifier
+) {
     FicheProfil(
         nom = nom,
         role = role,
         description = description,
         competences = competences,
+        projets = projets,
         disponibilite = disponibilite,
         onContactClick = {},
         onDisponibiliteClick = {},
@@ -206,6 +218,59 @@ fun ListeCompetences(
 }
 
 @Composable
+fun ProjetProfil(
+    projet: String,
+    numero: Int,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = numero.toString().padStart(2, '0'),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.primary
+            )
+
+            Spacer(modifier = Modifier.width(16.dp))
+
+            Text(
+                text = projet,
+                style = MaterialTheme.typography.titleMedium
+            )
+        }
+    }
+}
+
+@Composable
+fun ListeProjets(
+    projets: List<String>,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            text = "Mes projets",
+            style = MaterialTheme.typography.titleLarge
+        )
+
+        projets.forEachIndexed { index, projet ->
+            ProjetProfil(
+                projet = projet,
+                numero = index + 1
+            )
+        }
+    }
+}
+
+@Composable
 fun DisponibiliteProfil(
     disponibilite: String,
     onClick: () -> Unit,
@@ -241,21 +306,40 @@ fun ActionProfil(texte: String, onClick: () -> Unit, modifier: Modifier = Modifi
 
 
 @Composable
-fun FicheProfil(nom: String, role: String, description: String, competences: List<String>, disponibilite: String, onContactClick: () -> Unit, onDisponibiliteClick: () -> Unit, modifier: Modifier = Modifier) {
+fun FicheProfil(
+    nom: String,
+    role: String,
+    description: String,
+    competences: List<String>,
+    projets: List<String>,
+    disponibilite: String,
+    onContactClick: () -> Unit,
+    onDisponibiliteClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         EnteteProfil(nom = nom, role = role)
+
         DescriptionProfil(description = description)
+
         ListeCompetences(competences = competences)
+
+        ListeProjets(projets = projets)
 
         DisponibiliteProfil(
             disponibilite = disponibilite,
             onClick = onDisponibiliteClick,
             modifier = Modifier.padding(8.dp)
         )
-        ActionProfil(texte = "Me contacter", onClick = onContactClick, modifier = Modifier.padding(8.dp))
+
+        ActionProfil(
+            texte = "Me contacter",
+            onClick = onContactClick,
+            modifier = Modifier.padding(8.dp)
+        )
     }
 }
 
@@ -271,7 +355,8 @@ fun PreviewProfilAndroid() {
             role = "Etudiante en master d'informatique",
             description = "Passionnée par le développement web, je crée des applications web",
             competences = listOf("VueJS", "Node", "Python", "Kotlin", "Git / GitHub", "Docker"),
-            disponibilite = "Disponible pour une alternance"
+            disponibilite = "Disponible pour une alternance",
+            projets = listOf("AstroSpark - Interface web", "DevProfile - Application Android", "Mini Blockchain - Python"),
         )
     }
 }
