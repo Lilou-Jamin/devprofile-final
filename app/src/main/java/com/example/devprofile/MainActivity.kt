@@ -54,7 +54,7 @@ class MainActivity : ComponentActivity() {
                         nom = "Lilou Jamin",
                         role = "Etudiante en master d'informatique",
                         description = "Passionnée par le développement web, je souhaite devenir développeuse fullstack",
-                        competences = listOf("VueJS", "Node", "Python"),
+                        competences = listOf("VueJS", "Node", "Python", "Kotlin", "Git / GitHub", "Docker"),
                         projets = listOf("AstroSpark - Interface web", "DevProfile - Application Android", "Mini Blockchain - Python"),
                         disponibilite = "Disponible pour une alternance",
                     )
@@ -362,7 +362,9 @@ fun FicheProfil(
 
 @Preview(
     name = "Profil - Mode clair",
-    showBackground = true
+    showBackground = true,
+    widthDp = 400,
+    heightDp = 1000
 )
 @Composable
 fun PreviewProfilClair() {
@@ -385,7 +387,9 @@ fun PreviewProfilClair() {
 
 @Preview(
     name = "Profil - Mode sombre",
-    showBackground = true
+    showBackground = true,
+    widthDp = 400,
+    heightDp = 1000
 )
 @Composable
 fun PreviewProfilSombre() {
