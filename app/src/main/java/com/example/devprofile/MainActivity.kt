@@ -15,10 +15,6 @@ import androidx.compose.ui.unit.dp
 import com.example.devprofile.ui.theme.DevProfileTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Button
-import androidx.compose.foundation.clickable
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.Image
@@ -39,6 +35,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedTextField
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -82,7 +80,6 @@ fun EcranProfil(
         projets = projets,
         disponibilite = disponibilite,
         onContactClick = {},
-        onDisponibiliteClick = {},
         modifier = modifier
             .fillMaxWidth()
             .padding(16.dp)
@@ -273,33 +270,37 @@ fun ListeProjets(
 @Composable
 fun DisponibiliteProfil(
     disponibilite: String,
-    onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .semantics {
-                contentDescription = "Consulter la disponibilité : $disponibilite"
-            }
-            .clickable(
-                role = Role.Button,
-                onClick = onClick
-            )
-    ) {
-        Text(
-            text = disponibilite,
-            modifier = Modifier.padding(16.dp)
-        )
-    }
+    OutlinedTextField(
+        value = disponibilite,
+        onValueChange = {},
+        readOnly = true,
+        label = {
+            Text("Disponibilité")
+        },
+        modifier = modifier.fillMaxWidth()
+    )
 }
 
 @Composable
-fun ActionProfil(texte: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun ActionProfil(
+    texte: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Button(
         onClick = onClick,
         modifier = modifier.fillMaxWidth()
     ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_email),
+            contentDescription = null,
+            modifier = Modifier.size(20.dp)
+        )
+
+        Spacer(modifier = Modifier.width(8.dp))
+
         Text(text = texte)
     }
 }
@@ -314,7 +315,6 @@ fun FicheProfil(
     projets: List<String>,
     disponibilite: String,
     onContactClick: () -> Unit,
-    onDisponibiliteClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -329,16 +329,18 @@ fun FicheProfil(
 
         ListeProjets(projets = projets)
 
+        Text(
+            text = "Contact",
+            style = MaterialTheme.typography.titleLarge
+        )
+
         DisponibiliteProfil(
-            disponibilite = disponibilite,
-            onClick = onDisponibiliteClick,
-            modifier = Modifier.padding(8.dp)
+            disponibilite = disponibilite
         )
 
         ActionProfil(
             texte = "Me contacter",
-            onClick = onContactClick,
-            modifier = Modifier.padding(8.dp)
+            onClick = onContactClick
         )
     }
 }
