@@ -31,11 +31,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
-
+import androidx.compose.foundation.layout.Arrangement
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -132,8 +131,30 @@ fun EnteteProfil(
 }
 
 @Composable
-fun DescriptionProfil(description: String, modifier: Modifier = Modifier) {
-    Text(text = description, modifier = modifier.padding(8.dp))
+fun DescriptionProfil(
+    description: String,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Text(
+                text = "À propos",
+                style = MaterialTheme.typography.titleLarge
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodyMedium
+            )
+        }
+    }
 }
 
 @Composable
@@ -185,7 +206,8 @@ fun ActionProfil(texte: String, onClick: () -> Unit, modifier: Modifier = Modifi
 @Composable
 fun FicheProfil(nom: String, role: String, description: String, competences: List<String>, disponibilite: String, onContactClick: () -> Unit, onDisponibiliteClick: () -> Unit, modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         EnteteProfil(nom = nom, role = role)
         DescriptionProfil(description = description)
@@ -217,23 +239,6 @@ fun PreviewProfilAndroid() {
             description = "Passionnée par le développement web, je crée des applications web",
             competences = listOf("VueJS","Node","Git / GitHub"),
             disponibilite = "Disponible pour une alternance"
-        )
-    }
-}
-
-@Preview(
-    name = "Profil Android",
-    showBackground = true
-)
-@Composable
-fun PreviewProfilFullStack() {
-    DevProfileTheme {
-        EcranProfil(
-            nom = "Gabriel DUPONT",
-            role = "Développeur android",
-            description = "Spécialisé en développement d'applictations mobiles, je crée des applications modernes et performantes",
-            competences = listOf("Kotlin", "Java","Android Studio"),
-            disponibilite = "Embauché chez Google"
         )
     }
 }
