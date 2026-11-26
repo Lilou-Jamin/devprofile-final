@@ -37,6 +37,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.PaddingValues
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -81,8 +83,8 @@ fun EcranProfil(
         disponibilite = disponibilite,
         onContactClick = {},
         modifier = modifier
-            .fillMaxWidth()
-            .padding(16.dp)
+            .fillMaxSize()
+            .padding(horizontal = 16.dp)
     )
 }
 
@@ -317,31 +319,44 @@ fun FicheProfil(
     onContactClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
+    LazyColumn(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+        contentPadding = PaddingValues(vertical = 16.dp)
     ) {
-        EnteteProfil(nom = nom, role = role)
+        item {
+            EnteteProfil(nom = nom, role = role)
+        }
 
-        DescriptionProfil(description = description)
+        item {
+            DescriptionProfil(description = description)
+        }
 
-        ListeCompetences(competences = competences)
+        item {
+            ListeCompetences(competences = competences)
+        }
 
-        ListeProjets(projets = projets)
+        item {
+            ListeProjets(projets = projets)
+        }
 
-        Text(
-            text = "Contact",
-            style = MaterialTheme.typography.titleLarge
-        )
+        item {
+            Text(
+                text = "Contact",
+                style = MaterialTheme.typography.titleLarge
+            )
+        }
 
-        DisponibiliteProfil(
-            disponibilite = disponibilite
-        )
+        item {
+            DisponibiliteProfil(disponibilite = disponibilite)
+        }
 
-        ActionProfil(
-            texte = "Me contacter",
-            onClick = onContactClick
-        )
+        item {
+            ActionProfil(
+                texte = "Me contacter",
+                onClick = onContactClick
+            )
+        }
     }
 }
 
